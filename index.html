@@ -210,6 +210,7 @@
       body.classList.add('open');
       msg.setAttribute('aria-hidden', 'false');
       front.setAttribute('aria-hidden', 'true');
+      openBtn.textContent = 'Open Gift 🎁';
       window.scrollTo(0, 0);
       body.classList.remove('unwrapping');
     }, delay);
@@ -229,6 +230,9 @@
   neverBtn.addEventListener('click', function () {
     joke.hidden = false;
     joke.textContent = 'مفيش فايدة يا كركورة… الكارت اتفتح خلاص ومش هيتقفل غير بالاحتفال 😂 كل سنة وانت طيب 🎄♥️';
+    setTimeout(function () {
+      if (joke.scrollIntoView) joke.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }, 60);
   });
 
   // direct-open (used for previews/checks): #o or ?open=1
