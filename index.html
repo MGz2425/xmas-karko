@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6d0b12">
-<title>Christmas Card for كركورة 🎄</title>
+<title>Christmas Card for Karko 🎄</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Christmas Card for كركورة 🎄">
+<meta property="og:title" content="Christmas Card for Karko 🎄">
 <meta property="og:description" content="دوس على الهدية عشان تفتح المسدج 🎁">
 <meta property="og:image" content="https://mgz2425.github.io/xmas-karko/preview.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas Card for Karko 🎄">
+<meta name="twitter:image" content="https://mgz2425.github.io/xmas-karko/preview.png">
 <style>
   :root{
     --red:#8f1018; --red-deep:#4d070b; --gold:#e9c46a; --gold-l:#f9ecc4; --gold-d:#b8902f;
@@ -90,17 +92,15 @@
     font-size:14px;color:var(--gold-d);font-weight:700}
 
   .ending{text-align:center;margin:24px 0 0;padding:0 2px}
-  .ending-q{font-size:14px;color:#ffe9c9;opacity:.9;margin-bottom:14px}
   .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .ghost{font-family:var(--ar);font-size:14.5px;font-weight:700;color:var(--gold-l);cursor:pointer;
     background:rgba(255,255,255,.06);border:1px solid rgba(233,196,106,.6);border-radius:999px;
     padding:13px 18px;transition:transform .16s ease, background .2s ease}
   .ghost:active{transform:translateY(2px);background:rgba(255,255,255,.13)}
-  .joke{margin:16px auto 0;max-width:360px;font-size:14px;line-height:1.9;color:#ffe9c9;
-    background:rgba(0,0,0,.22);border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:12px 14px}
-  .joke[hidden]{display:none}
-  .foot{margin:18px 0 0;font-size:11px;color:var(--gold);opacity:.45;text-align:center;letter-spacing:.08em}
-
+  .celebration{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+  .confetti-piece{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:.95;
+    animation:confettiDrop var(--duration) ease-in var(--delay) forwards}
+  @keyframes confettiDrop{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.8}}
   @media (prefers-reduced-motion: reduce){
     .front,.msg,.gift,.lid,.open-btn,.ghost{transition:none !important}
     .snow{display:none}
@@ -109,6 +109,7 @@
 </head>
 <body>
 <div class="snow" aria-hidden="true"></div>
+<div class="celebration" id="celebration" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"></div>
 <div class="frame2" aria-hidden="true"></div>
 
@@ -162,13 +163,10 @@
     </div>
 
     <div class="ending">
-      <div class="ending-q">الكارت خلص… تحب نعمل إيه بقى؟</div>
       <div class="btn-row">
         <button class="ghost" id="closeBtn" type="button">اقفل الكارت 🎄</button>
-        <button class="ghost" id="neverBtn" type="button">ولا مش هحتفل تاني 😤</button>
+        <button class="ghost" id="celebrateBtn" type="button">احتفل 🎉</button>
       </div>
-      <div class="joke" id="joke" hidden></div>
-      <p class="foot">MADE WITH LOVE · CHRISTMAS 2026</p>
     </div>
   </section>
 
@@ -181,8 +179,8 @@
   var msg = document.getElementById('msg');
   var openBtn = document.getElementById('openBtn');
   var closeBtn = document.getElementById('closeBtn');
-  var neverBtn = document.getElementById('neverBtn');
-  var joke = document.getElementById('joke');
+  var celebrateBtn = document.getElementById('celebrateBtn');
+  var celebration = document.getElementById('celebration');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // snow
@@ -221,18 +219,35 @@
     msg.setAttribute('aria-hidden', 'true');
     front.removeAttribute('aria-hidden');
     openBtn.textContent = 'Open Gift 🎁';
-    joke.hidden = true;
     window.scrollTo(0, 0);
   }
 
   openBtn.addEventListener('click', openCard);
   closeBtn.addEventListener('click', closeCard);
-  neverBtn.addEventListener('click', function () {
-    joke.hidden = false;
-    joke.textContent = 'مفيش فايدة يا كركورة… الكارت اتفتح خلاص ومش هيتقفل غير بالاحتفال 😂 كل سنة وانت طيب 🎄♥️';
-    setTimeout(function () {
-      if (joke.scrollIntoView) joke.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-    }, 60);
+  celebrateBtn.addEventListener('click', function () {
+    if (!celebration) return;
+    var colors = ['#fbe9b8', '#e9c46a', '#d2242c', '#fff8ec', '#8bcf9b'];
+    for (var i = 0; i < 48; i++) {
+      var piece = document.createElement('i');
+      piece.className = 'confetti-piece';
+      piece.style.left = (Math.random() * 100) + '%';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.setProperty('--drift', ((Math.random() - .5) * 180) + 'px');
+      piece.style.setProperty('--spin', ((Math.random() * 720) - 360) + 'deg');
+      var duration = 2.2 + Math.random() * 1.6;
+      var delay = Math.random() * .35;
+      piece.style.setProperty('--duration', duration + 's');
+      piece.style.setProperty('--delay', delay + 's');
+      if (reduce) {
+        piece.style.top = (10 + Math.random() * 70) + 'vh';
+        piece.style.animation = 'none';
+        piece.style.opacity = '.95';
+        setTimeout(function (node) { return function () { node.remove(); }; }(piece), 2400);
+      } else {
+        setTimeout(function (node) { return function () { node.remove(); }; }(piece), (duration + delay) * 1000 + 100);
+      }
+      celebration.appendChild(piece);
+    }
   });
 
   // direct-open (used for previews/checks): #o or ?open=1
